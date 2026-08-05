@@ -8,11 +8,14 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestMethodOrder;
 
 import main.LeapYear;
 
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class LeapYearTest {
     
     LeapYear leapYear;
@@ -94,6 +97,13 @@ class LeapYearTest {
     void testLeapYear_WhenRandomNonLeapYear_ShouldReturnFalse() {
         leapYear = new LeapYear(2018);
         assertFalse(leapYear.isLeapYear());
+    }
+    
+    @Test
+    @Order(7)
+    @DisplayName("Test main method execution")
+    void testMain() {
+        LeapYear.main(new String[]{});
     }
 
 }
